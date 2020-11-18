@@ -10,6 +10,8 @@ This suite can be used for benchmarking on **latency, throughput, scalability an
 
 Behavior can be analyzed for different pipeline complexities, data characteristics and configuration settings.  
 
+# Table of contents 
+
 Quick navigation:
 
 * [[Benchmark]]
