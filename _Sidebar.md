@@ -1,4 +1,4 @@
-* [[OSPBench: Open Stream Processing Benchmark]]
+* [[Home]]
 * [[Benchmark]]
   - [[Data]]
   - [[Processing Pipeline]]
