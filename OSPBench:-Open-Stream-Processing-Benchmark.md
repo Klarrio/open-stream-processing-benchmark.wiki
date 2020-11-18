@@ -6,7 +6,9 @@ This wiki contains documentation for developers and researchers working on bench
 
 Currently, this project includes four frameworks: [Apache Flink](https://flink.apache.org/), [Apache Kafka Streams](https://kafka.apache.org/documentation/streams/), [Apache Spark](https://spark.apache.org/): [Spark Streaming](https://spark.apache.org/docs/latest/streaming-programming-guide.html) and [Structured Streaming](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html).
 
-This suite can be used for benchmarking on latency, throughput, scalability, fault tolerance. Behavior can be analyzed for different pipeline complexities, data characteristics and configuration settings.  
+This suite can be used for benchmarking on **latency, throughput, scalability and fault tolerance**.
+
+Behavior can be analyzed for different pipeline complexities, data characteristics and configuration settings.  
 
 Quick navigation:
 
