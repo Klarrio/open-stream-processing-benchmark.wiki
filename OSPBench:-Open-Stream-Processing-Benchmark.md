@@ -2,7 +2,9 @@
 
 Welcome to OSPBench (Open Stream Processing Benchmark) - a benchmarking suite for distributed stream processing frameworks.
 
-This wiki contains documentation for developers and researchers working on benchmarking and testing distrubuted stream processing frameworks.
+This wiki contains documentation for developers and researchers working on benchmarking and testing distributed stream processing frameworks.
+
+Currently, this project includes four frameworks: [Apache Flink](https://flink.apache.org/), Apache Kafka Streams, [Apache Spark](https://spark.apache.org/): [Spark Streaming](https://spark.apache.org/docs/latest/streaming-programming-guide.html) and [Structured Streaming](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html).
 
 Quick navigation:
 
