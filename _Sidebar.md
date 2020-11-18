@@ -1,0 +1,1 @@
+* page 1 [https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/benchmark/flink-benchmark/src/main/scala/flink/benchmark/stages/InitialStages.scala](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/benchmark/flink-benchmark/src/main/scala/flink/benchmark/stages/InitialStages.scala)
