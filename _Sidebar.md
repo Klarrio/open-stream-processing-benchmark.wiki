@@ -11,4 +11,4 @@
 * [[Data Stream Generator]]
 * [[Output Consumer]]
 * [[Evaluation Suite]]
-* [[Reference, Publications and Talks]]
+* [[References, Publications and Talks]]
