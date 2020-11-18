@@ -1,7 +1,4 @@
-
-# OSPBench: Open Stream Processing Benchmark
-
-## Introduction
+# Introduction
 
 Welcome to OSPBench (Open Stream Processing Benchmark) - a benchmarking suite for distributed stream processing frameworks.
 
@@ -23,7 +20,7 @@ Quick navigation:
 * [[Evaluation Suite]]
 * [[References, Publications and Talks]]
 
-## Questions or need help?
+# Questions or need help?
 
 Do you wish to use this project or extend it? The fastest way to contact me is through:
 * LinkedIn: [giselle-van-dongen](https://www.linkedin.com/in/giselle-van-dongen/)
