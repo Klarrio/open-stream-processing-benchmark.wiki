@@ -10,10 +10,10 @@ We use the [Data Stream Generator](Data-Stream-Generator.md) to generate an inpu
 
 The complete processing pipeline looks as follows:
 
-<p>
-    <img src="images/full_processing_flow.png" alt="processing flow" width="500"/>
-    <em>[[1]](#1)</em>
-</p>
+<img src="images/full_processing_flow.png" alt="processing flow" width="400"/>
+
+adapted from [[1]](#1)
+
 
 The flow of operations done in the benchmark is as follows:
 
@@ -48,8 +48,3 @@ The job can be executed up to any phase of the flow to make the job more
 
 <a id="1">[1]</a>
 van Dongen, G., & Van den Poel, D. (2020). Evaluation of Stream Processing Frameworks. IEEE Transactions on Parallel and Distributed Systems, 31(8), 1845-1858.
-
-
-<style type="text/css" rel="stylesheet">
-* img + em { 	display: block; text-align: center; }
-</style>
