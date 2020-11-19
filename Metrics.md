@@ -2,7 +2,7 @@
 
 
 # Latency
-
+We measure latency by 
 
 # Throughput
 
