@@ -37,16 +37,19 @@ The pipeline allows the execution of only a part of it. You can make the pipelin
 ## Stateless pipelines
 
 ### Ingest
+<img src="images/ingest_pipeline.png" alt="architecture" width="210"/>
 
 
 ### ETL: ingest, parse and publish
+
+<img src="images/parsing_pipeline.png" alt="architecture" width="270"/>
 
 ## Simple stateful pipelines
 
 These pipelines allow benchmarking the performance on common stateful operation: joins, tumbling windows and sliding windows.
 
 ### Join pipeline
-<img src="images/join_pipeline.png" alt="architecture" width="300"/>
+<img src="images/join_pipeline.png" alt="architecture" width="320"/>
 
 To test different join implementations, we included a pipeline which two streams and joins them together. This pipeline is the basis for the complex pipeline. This is the pipeline that is obtained if the complex pipeline is only executed until the join stage.
 
@@ -55,7 +58,7 @@ For Flink, an interval join and tumbling window join have been included to resea
 ### Tumbling and sliding window pipeline
 <img src="images/sliding_window_pipeline.png" alt="architecture" width="350"/>
 
-
+<br>
 <img src="images/tumbling_window_pipeline.png" alt="architecture" width="350"/>
 
 The implementation of sliding and tumbling windows rely on the same code. Based on the configuration of the window duration and slide duration, the code will either execute a tumbling or sliding window.
@@ -64,9 +67,11 @@ The implementation of sliding and tumbling windows rely on the same code. Based 
 ## Complex stateful pipelines
 
 ### Join and tumbling window aggregation
+<img src="images/complex_tumbling_window_pipeline.png" alt="architecture" width="400"/>
 
 
 ### Join, tumbling window and sliding window aggregation
+<img src="images/complex_sliding_window_pipeline.png" alt="architecture" width="470"/>
 
 # Architecture
 
