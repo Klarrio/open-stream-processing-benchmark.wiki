@@ -4,7 +4,7 @@
 
 The data source is traffic data from [NDW (Nationaal Dataportaal Wegverkeer)](https://ndw.nu/en/). We use a dataset which contains measurements of a set of road measurement locations in the Netherlands. At these locations, sensors count the amount of cars that pass by on a certain lane and the average speed of these cars in a time interval.
 
-We use the [Data Stream Generator](Data-Stream-Generator.md) to generate an input stream on two Kafka topics: ndwflow and ndwspeed. Flow measurements (ndwflow) describe the amount of cars that passed by a certain measurement point and lane. The speed measurements (ndwspeed) describe the average speed of the cars that passed by a certain measurement point and lane during that time frame. The throughput and data characteristics of the stream can be regulated with environment variables. More information can be found in the [Data Stream Generator documentation](Data-Stream-Generator.md).
+We use the [[Data Stream Generator]] to generate an input stream on two Kafka topics: ndwflow and ndwspeed. Flow measurements (ndwflow) describe the amount of cars that passed by a certain measurement point and lane. The speed measurements (ndwspeed) describe the average speed of the cars that passed by a certain measurement point and lane during that time frame. The throughput and data characteristics of the stream can be regulated with environment variables. More information can be found in the documentation of the [[Data Stream Generator]].
 
 # Processing Pipelines
 
@@ -52,35 +52,42 @@ This pipeline executes the base pipeline until stage 1 and mimics a simple ETL p
 These pipelines allow benchmarking the performance on common stateful operations: joins, tumbling windows and sliding windows. The pipeline contains only one stateful operation.
 
 ### Join pipeline
+
+This pipeline executes the base pipeline until stage 2.
+
 <img src="images/join_pipeline.png" alt="architecture" width="320"/>
 
-To test different join implementations, we included a pipeline which two streams and joins them together. This pipeline is the basis for the complex pipeline. This is the pipeline that is obtained if the complex pipeline is only executed until the join stage.
-
-For Flink, an interval join and tumbling window join have been included to research the differences in performance that they give. For Spark Streaming, only a tumbling window join can be done. For Structured Streaming and Kafka Streams we do interval joins.
+To test different join implementations, we included a pipeline which two streams and joins them together. For Flink, an interval join and tumbling window join have been included to research the differences in performance that they give. For Spark Streaming, only a tumbling window join can be done. For Structured Streaming and Kafka Streams we do interval joins.
 
 ### Tumbling and sliding window pipeline
 The implementation of sliding and tumbling windows rely on the same code. Based on the configuration of the window duration and slide duration, the code will either execute a tumbling or sliding window.
 
 When the slide and window duration are equal:
-<br>
+
 <img src="images/tumbling_window_pipeline.png" alt="architecture" width="350"/>
-<br>
+
 
 When the window duration is a multiple of the slide duration:
-<br>
+
 <img src="images/sliding_window_pipeline.png" alt="architecture" width="350"/>
-<br>
+
 
 
 ## Complex stateful pipelines
 
-Complex stateful pipelines contain multiple chained stateful operations.
+Complex stateful pipelines contain multiple chained stateful operations. Chaining operations leads to more shuffling and higher latencies from the consecutive buffering. Therefore, they form an important part of benchmarking since they stress different aspects of the system.
 
 ### Join and tumbling window aggregation
+
+This pipeline executes the base pipeline until stage 3.
+
 <img src="images/complex_tumbling_window_pipeline.png" alt="architecture" width="400"/>
 
 
 ### Join, tumbling window and sliding window aggregation
+
+This pipeline executes the base pipeline until stage 4.
+
 <img src="images/complex_sliding_window_pipeline.png" alt="architecture" width="470"/>
 
 
@@ -91,7 +98,7 @@ Complex stateful pipelines contain multiple chained stateful operations.
 - [[Deployment]]
 
 
-## References
+# References
 
 <a id="1">[1]</a>
 van Dongen, G., & Van den Poel, D. (2020). Evaluation of Stream Processing Frameworks. IEEE Transactions on Parallel and Distributed Systems, 31(8), 1845-1858.
