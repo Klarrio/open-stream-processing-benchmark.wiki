@@ -16,7 +16,7 @@ Quick navigation:
 
 * [[Benchmark]]
   - [[Data | Benchmark#Data ]]
-  - [[Data | Benchmark#Processing Pipelines ]]
+  - [[Processing Pipelines | Benchmark#Processing Pipelines ]]
   - [[Architecture]]
   - [[Metrics]]
   - [[Workloads]]
