@@ -1,5 +1,3 @@
-# Description
-
 # Data
 
 The data source is traffic data from [NDW (Nationaal Dataportaal Wegverkeer)](https://ndw.nu/en/). We use a dataset which contains measurements of a set of road measurement locations in the Netherlands. At these locations, sensors count the amount of cars that pass by on a certain lane and the average speed of these cars in a time interval.
@@ -11,6 +9,8 @@ We use the [[Data Stream Generator]] to generate an input stream on two Kafka to
 This benchmark suite aims to include the most important stream operations and to study the influence of different implementations: high-level vs. low-level DSL, tumbling vs. interval join, tumbling vs. sliding window, etc. Therefore, multiple pipelines have been included.
 
 Each of these pipelines has different complexities and characteristics. There are three main groups of pipelines. The first one are the stateless pipelines: ingesting and ETL. The second group are the simple stateful pipelines with joins and windowing operations. Finally, there are the complex pipelines which contain multiple stateful operations: end-to-end analytics pipelines.
+
+It is important to include these different pipelines since they stress different aspects of the system: CPU, memory, network, IO, shuffling, state management, ...
 
 Most of these pipelines are deducted from a base pipeline which we will explain here to make the following sections more concise. The base pipeline looks as follows:
 
