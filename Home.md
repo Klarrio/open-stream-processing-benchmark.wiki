@@ -15,8 +15,8 @@ Behavior can be analyzed for different pipeline complexities, data characteristi
 Quick navigation:
 
 * [[Benchmark]]
-  - [Data](Benchmark.md)
-  - [Processing Pipelines](Benchmark.md)
+  - [[Data | Benchmark#Data ]]
+  - [[Data | Benchmark#Processing Pipelines ]]
   - [[Architecture]]
   - [[Metrics]]
   - [[Workloads]]

@@ -6,7 +6,7 @@ The data source is traffic data from [NDW (Nationaal Dataportaal Wegverkeer)](ht
 
 We use the [Data Stream Generator](Data-Stream-Generator.md) to generate an input stream on two Kafka topics: ndwflow and ndwspeed. Flow measurements (ndwflow) describe the amount of cars that passed by a certain measurement point and lane. The speed measurements (ndwspeed) describe the average speed of the cars that passed by a certain measurement point and lane during that time frame. The throughput and data characteristics of the stream can be regulated with environment variables. More information can be found in the [Data Stream Generator documentation](Data-Stream-Generator.md).
 
-# Processing Flow
+# Processing Pipelines
 
 This benchmark suite aims to include the most important stream operations and to study the influence of different implementations: high-level vs. low-level DSL, tumbling vs. interval join, tumbling vs. sliding window, etc. Therefore, multiple pipelines have been included.
 
