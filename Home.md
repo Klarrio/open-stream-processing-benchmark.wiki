@@ -10,15 +10,15 @@ This suite can be used for benchmarking on **latency, throughput, scalability an
 
 Behavior can be analyzed for different pipeline complexities, data characteristics and configuration settings.  
 
-# Table of contents 
+# Table of contents
 
 Quick navigation:
 
 * [[Benchmark]]
-  - [[Data]]
-  - [[Processing Pipeline]]
-  - [[Metrics]]
+  - [Data](Benchmark.md)
+  - [Processing Pipelines](Benchmark.md)
   - [[Architecture]]
+  - [[Metrics]]
   - [[Workloads]]
   - [[Deployment]]
 * [[Frameworks]]

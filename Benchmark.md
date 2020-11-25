@@ -10,16 +10,14 @@ We use the [Data Stream Generator](Data-Stream-Generator.md) to generate an inpu
 
 This benchmark suite aims to include the most important stream operations and to study the influence of different implementations: high-level vs. low-level DSL, tumbling vs. interval join, tumbling vs. sliding window, etc. Therefore, multiple pipelines have been included.
 
-Each of these pipelines has different complexities and characteristics. There are two main groups of pipelines. The first one is the complex pipeline which is an end-to-end flow of multiple steps that can be executed completely or up to a specified stage.
+Each of these pipelines has different complexities and characteristics. There are three main groups of pipelines. The first one are the stateless pipelines: ingesting and ETL. The second group are the simple stateful pipelines with joins and windowing operations. Finally, there are the complex pipelines which contain multiple stateful operations: end-to-end analytics pipelines.
 
-The complete processing pipeline looks as follows:
+Most of these pipelines are deducted from a base pipeline which we will explain here to make the following sections more concise. The base pipeline looks as follows:
 
-<img src="images/full_processing_flow.png" alt="processing flow" width="400"/>
+<img src="images/complex_pipeline.png" alt="processing flow" width="450"/>
 
 *adapted from [[1]](#1)*
 
-
-The flow of operations done in the benchmark is as follows:
 
    1. **Ingest**: Reading JSON event data from Kafka from two input streams: speed stream and flow stream.
    2. **Parse**: Parsing the data from the two streams and extract useful fields.
@@ -32,21 +30,26 @@ The flow of operations done in the benchmark is as follows:
    6. **Output**: Publishing output back to Kafka.
 
 
-The pipeline allows the execution of only a part of it. You can make the pipeline as complex as you want. The more stages you add, the more complex the pipeline becomes. This setting is set by the environment variable LAST_STAGE, as is explained in the documentation of each of the components.
+The pipeline allows the execution of only a part of it. You can make the pipeline as complex as you want. The more stages you add, the more complex the pipeline becomes. This setting is set by the environment variable LAST_STAGE, as is explained in the documentation of each of the components. The last stage index is given next to the arrow of the output to Kafka.
 
 ## Stateless pipelines
 
+Stateless pipelines do simple transformations for which no other events are required. With this benchmarking suite two stateless pipelines are included.
+
 ### Ingest
+This pipeline executes the base pipeline until stage 0. It reads data and directly writes this data back to Kafka without doing any transformations on it. It is basically an empty pipeline which can be used to check network and framework overhead.
+
 <img src="images/ingest_pipeline.png" alt="architecture" width="210"/>
 
 
 ### ETL: ingest, parse and publish
+This pipeline executes the base pipeline until stage 1 and mimics a simple ETL pipeline.
 
 <img src="images/parsing_pipeline.png" alt="architecture" width="270"/>
 
 ## Simple stateful pipelines
 
-These pipelines allow benchmarking the performance on common stateful operation: joins, tumbling windows and sliding windows.
+These pipelines allow benchmarking the performance on common stateful operations: joins, tumbling windows and sliding windows. The pipeline contains only one stateful operation.
 
 ### Join pipeline
 <img src="images/join_pipeline.png" alt="architecture" width="320"/>
@@ -56,15 +59,22 @@ To test different join implementations, we included a pipeline which two streams
 For Flink, an interval join and tumbling window join have been included to research the differences in performance that they give. For Spark Streaming, only a tumbling window join can be done. For Structured Streaming and Kafka Streams we do interval joins.
 
 ### Tumbling and sliding window pipeline
-<img src="images/sliding_window_pipeline.png" alt="architecture" width="350"/>
+The implementation of sliding and tumbling windows rely on the same code. Based on the configuration of the window duration and slide duration, the code will either execute a tumbling or sliding window.
 
+When the slide and window duration are equal:
 <br>
 <img src="images/tumbling_window_pipeline.png" alt="architecture" width="350"/>
+<br>
 
-The implementation of sliding and tumbling windows rely on the same code. Based on the configuration of the window duration and slide duration, the code will either execute a tumbling or sliding window.
+When the window duration is a multiple of the slide duration:
+<br>
+<img src="images/sliding_window_pipeline.png" alt="architecture" width="350"/>
+<br>
 
 
 ## Complex stateful pipelines
+
+Complex stateful pipelines contain multiple chained stateful operations.
 
 ### Join and tumbling window aggregation
 <img src="images/complex_tumbling_window_pipeline.png" alt="architecture" width="400"/>
@@ -73,11 +83,13 @@ The implementation of sliding and tumbling windows rely on the same code. Based 
 ### Join, tumbling window and sliding window aggregation
 <img src="images/complex_sliding_window_pipeline.png" alt="architecture" width="470"/>
 
-# Architecture
 
-<img src="images/architecture.png" alt="architecture" width="400"/>
+# Where to go next?
+- [[Architecture]]
+- [[Metrics]]
+- [[Workloads]]
+- [[Deployment]]
 
-*adapted from [[1]](#1)*
 
 ## References
 
