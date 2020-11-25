@@ -2,47 +2,77 @@
 
 # Data
 
-The data source is traffic data from [NDW (Nationaal Dataportaal Wegverkeer)](https://ndw.nu/en/).
-We use the [Data Stream Generator](Data-Stream-Generator.md) to generate an input stream on two topics.
+The data source is traffic data from [NDW (Nationaal Dataportaal Wegverkeer)](https://ndw.nu/en/). We use a dataset which contains measurements of a set of road measurement locations in the Netherlands. At these locations, sensors count the amount of cars that pass by on a certain lane and the average speed of these cars in a time interval.
 
+We use the [Data Stream Generator](Data-Stream-Generator.md) to generate an input stream on two Kafka topics: ndwflow and ndwspeed. Flow measurements (ndwflow) describe the amount of cars that passed by a certain measurement point and lane. The speed measurements (ndwspeed) describe the average speed of the cars that passed by a certain measurement point and lane during that time frame. The throughput and data characteristics of the stream can be regulated with environment variables. More information can be found in the [Data Stream Generator documentation](Data-Stream-Generator.md).
 
 # Processing Flow
+
+This benchmark suite aims to include the most important stream operations and to study the influence of different implementations: high-level vs. low-level DSL, tumbling vs. interval join, tumbling vs. sliding window, etc. Therefore, multiple pipelines have been included.
+
+Each of these pipelines has different complexities and characteristics. There are two main groups of pipelines. The first one is the complex pipeline which is an end-to-end flow of multiple steps that can be executed completely or up to a specified stage.
 
 The complete processing pipeline looks as follows:
 
 <img src="images/full_processing_flow.png" alt="processing flow" width="400"/>
 
-adapted from [[1]](#1)
+*adapted from [[1]](#1)*
 
 
 The flow of operations done in the benchmark is as follows:
 
-   1. **Ingest**: Read JSON event data from Kafka from two input streams: speed stream and flow stream.
-   2. **Parse**: Parse the data from the two streams and extract useful fields.
-   3. **Join**: we join the flow stream and the speed stream together.
-      The join will happen based on the key: measurement id + internal id + timestamp.
-      This internal id describes the lane of the road.
-      By joining this we know how many cars passed and how fast they drove
-      on a certain lane at a certain time point.
-   4. **Tumbling window**: we aggregate the speed and the flow over all
-      the lanes belonging to the same measurement ID. So here the data is grouped by measurement ID + timestamp. For the speed, we compute the average speed over all the lanes and for the flow, we compute the accumulated flow over all the lanes. We then know how fast cars drove past the measurement
-      point on average and how many cars passed in the last time period.
-   5. **Sliding window**: For the windowing phase, we will compute the relative change in flow and speed over two lookback period: a short one and a long one. The length of the lookback periods is defined in the benchmarkConfig.conf file. The relative change is calculated by computing:
+   1. **Ingest**: Reading JSON event data from Kafka from two input streams: speed stream and flow stream.
+   2. **Parse**: Parsing the data from the two streams and extract useful fields.
+   3. **Join**: Joining the flow stream and the speed stream. The join is done on the key: measurement ID, internal ID and timestamp rounded down to second-level. The internal ID describes the lane of the road. After the join, we know how many cars passed and how fast they drove for each lane of the road and time period.
+   4. **Tumbling window**: Aggregating the speed and the flow over all the lanes belonging to the same measurement ID. So here the data is grouped by measurement ID and timestamp (rounded down to second-level). We compute the average speed accumulated flow over all the lanes.
+   5. **Sliding window**: For the sliding window stage, we compute the relative change in flow and speed over two lookback period: a short one and a long one. The length of the lookback periods is defined in the configuration file. The relative change is calculated by computing:
 
                              speed(t) - speed(t-1) / speed(t-1)
 
-   6. Publishing output back to Kafka
+   6. **Output**: Publishing output back to Kafka.
 
 
-The job can be executed up to any phase of the flow to make the job more
+The pipeline allows the execution of only a part of it. You can make the pipeline as complex as you want. The more stages you add, the more complex the pipeline becomes. This setting is set by the environment variable LAST_STAGE, as is explained in the documentation of each of the components.
+
+## Stateless pipelines
+
+### Ingest
+
+
+### ETL: ingest, parse and publish
+
+## Simple stateful pipelines
+
+These pipelines allow benchmarking the performance on common stateful operation: joins, tumbling windows and sliding windows.
+
+### Join pipeline
+<img src="images/join_pipeline.png" alt="architecture" width="300"/>
+
+To test different join implementations, we included a pipeline which two streams and joins them together. This pipeline is the basis for the complex pipeline. This is the pipeline that is obtained if the complex pipeline is only executed until the join stage.
+
+For Flink, an interval join and tumbling window join have been included to research the differences in performance that they give. For Spark Streaming, only a tumbling window join can be done. For Structured Streaming and Kafka Streams we do interval joins.
+
+### Tumbling and sliding window pipeline
+<img src="images/sliding_window_pipeline.png" alt="architecture" width="350"/>
+
+
+<img src="images/tumbling_window_pipeline.png" alt="architecture" width="350"/>
+
+The implementation of sliding and tumbling windows rely on the same code. Based on the configuration of the window duration and slide duration, the code will either execute a tumbling or sliding window.
+
+
+## Complex stateful pipelines
+
+### Join and tumbling window aggregation
+
+
+### Join, tumbling window and sliding window aggregation
 
 # Architecture
 
 <img src="images/architecture.png" alt="architecture" width="400"/>
 
-
-
-
+*adapted from [[1]](#1)*
 
 ## References
 
