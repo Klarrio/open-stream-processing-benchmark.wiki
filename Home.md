@@ -21,6 +21,7 @@ Some uses of this code base can be for benchmarking:
 - fault tolerance under different settings and configurations
 - speed of recovery
 - aspects of state management: influence on recovery, influence on performance,...
+- ...
 
 # Table of contents
 
