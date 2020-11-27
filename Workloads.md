@@ -1,9 +1,13 @@
+This benchmark allows studying different performance aspects of distributed stream processing systems. For each of these we developed separate workloads, which we describe here.
+
 # Latency
+Latency is one of the most important performance metrics. 
 
 
-# Peak sustainable throughput
+# Throughput
+## Peak sustainable throughput
 
-# Peak throughput
+## Peak throughput
 
 # Resilience against bursts
 
@@ -13,3 +17,8 @@
 
 
 # Fault recovery
+## Job failure
+
+## Worker failure
+
+## Master failure
