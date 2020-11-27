@@ -1,3 +1,18 @@
+# Architecture and deployment on AWS
+
+We deployed the code of this benchmark on AWS in a setup that looks as follows:
+
+<img src="images/architecture.png" alt="architecture" width="350"/>
+
+*adapted from [[1]](#1)*
+
+The containers can run on any environment which allows Docker containers to be deployed. We used DC/OS.
+
+In order to run on another platform (e.g Kubernetes) substantial changes will need to be made to the deployment scripts.
+
+
+
+
 # Local deployment for development
 Local deployment can be used for development purposes but not for generating reliable results since there is limited parallelism and the resources will have limiting effects.
 
@@ -38,10 +53,7 @@ We run the benchmark job with SBT. The benchmark job itself requires some enviro
 ## Data stream generator
 We run the data stream generator with SBT to be able to start and stop it more easily. It can be packaged in a Docker container as well, if this is preferred.
 
+# References
 
-
-
-
-
-
-# AWS
+<a id="1">[1]</a>
+van Dongen, G., & Van den Poel, D. (2020). Evaluation of Stream Processing Frameworks. IEEE Transactions on Parallel and Distributed Systems, 31(8), 1845-1858.

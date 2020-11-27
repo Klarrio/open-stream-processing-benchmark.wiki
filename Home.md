@@ -6,7 +6,7 @@ This wiki contains documentation for developers and researchers working on bench
 
 Currently, this project includes four frameworks: [Apache Flink](https://flink.apache.org/), [Apache Kafka Streams](https://kafka.apache.org/documentation/streams/), [Apache Spark](https://spark.apache.org/): [Spark Streaming](https://spark.apache.org/docs/latest/streaming-programming-guide.html) and [Structured Streaming](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html).
 
-This suite can be used for benchmarking on **[[latency | Workloads|Latency]], [[peak sustainable throughput | Workloads|Peak sustainable throughput]], [[peak throughput | Workloads|Peak throughput]], [[scalability | Workloads|Scalability]] and [[fault tolerance | Workloads|Fault tolerance]]**.
+This suite can be used for benchmarking **[[latency | Workloads|Latency]], [[peak sustainable throughput | Workloads|Peak sustainable throughput]], [[peak throughput | Workloads|Peak throughput]], [[scalability | Workloads|Scalability]] and [[fault tolerance | Workloads|Fault tolerance]]**.
 
 
 Behavior can be analyzed for different pipeline complexities, data characteristics and configuration settings.  
@@ -30,10 +30,9 @@ Quick navigation:
 * [[Benchmark]]
   - [[Data | Benchmark#Data ]]
   - [[Processing Pipelines | Benchmark#Processing Pipelines ]]
-  - [[Architecture]]
+  - [[Architecture and deployment]]
   - [[Metrics]]
   - [[Workloads]]
-  - [[Deployment]]
 * [[Frameworks]]
 * [[Results]]
 * [[Data Stream Generator]]
