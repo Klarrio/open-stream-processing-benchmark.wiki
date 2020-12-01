@@ -33,7 +33,7 @@ Most of these pipelines are deducted from a base pipeline which we will explain 
 The pipeline allows the execution of only a part of it. You can make the pipeline as complex as you want. The more stages you add, the more complex the pipeline becomes. This setting is set by the environment variable LAST_STAGE, as is explained in the documentation of each of the components. The last stage index is given next to the arrow of the output to Kafka. The following table gives an overview of the executed pipeline for each last_stage value:
 
 | LAST_STAGE | Pipeline           | |
-| ---------- |:-------------:| |
+| ---------- |-------------| ---|
 | 0          | ingest-publish | Stateless|
 | 1          | ingest-parse-publish      | Stateless|
 | 2          | ingest-parse-join-publish      | Stateful|
@@ -153,10 +153,9 @@ Characteristics:
 - Frequent output (every second)
 
 # Where to go next?
-- [[Architecture]]
 - [[Metrics]]
 - [[Workloads]]
-- [[Deployment]]
+- [[Architecture and deployment]]
 
 
 # References
