@@ -10,7 +10,7 @@ The containers can run on any environment which allows Docker containers to be d
 
 <!--- In order to run on another platform (e.g Kubernetes) substantial changes will need to be made to the deployment scripts. --->
 
-COMING SOON: Deployment scripts for AWS
+**COMING SOON**: Deployment scripts for AWS
 
 
 # Local deployment for development
@@ -37,7 +37,7 @@ To read the output topic:
     chmod +x read-from-topic.sh
     ./read-from-topic.sh
 
-By default this will log the messages flowing in on the metrics topic. To read from another topic, provide this as an argument:
+By default this will log the messages on the metrics topic. To read from another topic, provide this as an argument:
 
     ./read-from-topic.sh topic-you-want-to-read
 

@@ -19,3 +19,30 @@ The data can be found in the resources folder of this project.
 # Settings
 
 Either one or two streams based on the stage that is executed.
+
+    S3_ACCESS_KEY=xxxx;
+    S3_SECRET_KEY=xxxx;
+    KAFKA_BOOTSTRAP_SERVERS=$(hostname -I | head -n1 | awk '{print $1\;}'):9092;
+    DATA_VOLUME=0;
+    MODE=constant-rate; # which mode to run in
+    FLOWTOPIC=ndwflow; # name of flow topic
+    SPEEDTOPIC=ndwspeed; # name of speed topic
+    RUNS_LOCAL=true; # whether to run in local mode
+    NUM_PARTITIONS=20 # number of partitions on the input topics
+
+
+# Modes
+There are four different modes: constant-rate, periodic-burst, single-burst and faulty-event.
+
+## Constant rate
+Constant-rate is the default mode and will be used for latency workloads, sustainable throughput workloads and master and worker failure workloads. It sends data at a constant pace with small batches every 5 milliseconds.
+
+## Periodic bursts
+This mode sends a low constant throughput of data with periodic bursts (every 10 seconds). This mode can be used to test the resilience of the framework against bursty data workloads.
+
+
+## Single burst
+This mode publishes a larger data volume at the beginning (first five minutes) and then continues with a low volume. This can be used to publish a lot of data onto Kafka for five minutes, then start up the stream processing framework and measure the peak throughput that can be reached to catch up with the delay.
+
+## Faulty event
+In this mode, the publisher sends data at a constant rate onto Kafka and sends an erroneous event after 15 minutes. This can be used to check the effect of erroneous events on the framework and to make the job fail. 
