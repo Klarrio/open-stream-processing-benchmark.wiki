@@ -14,6 +14,8 @@ At a data volume 0:
 - There are 34200 flow observations in the data
 - There are no missing or invalid observations
 
+In the publishers we inflate these numbers ten times.
+
 The data can be found in the resources folder of this project.
 
 # Settings
@@ -45,4 +47,4 @@ This mode sends a low constant throughput of data with periodic bursts (every 10
 This mode publishes a larger data volume at the beginning (first five minutes) and then continues with a low volume. This can be used to publish a lot of data onto Kafka for five minutes, then start up the stream processing framework and measure the peak throughput that can be reached to catch up with the delay.
 
 ## Faulty event
-In this mode, the publisher sends data at a constant rate onto Kafka and sends an erroneous event after 15 minutes. This can be used to check the effect of erroneous events on the framework and to make the job fail. 
+In this mode, the publisher sends data at a constant rate onto Kafka and sends an erroneous event after 15 minutes. This can be used to check the effect of erroneous events on the framework and to make the job fail.
