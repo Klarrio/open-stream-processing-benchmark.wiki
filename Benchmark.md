@@ -22,7 +22,7 @@ Most of these pipelines are deducted from a base pipeline which we will explain 
    1. **Ingest**: Reading JSON event data from Kafka from two input streams: speed stream and flow stream.
    2. **Parse**: Parsing the data from the two streams and extract useful fields.
    3. **Join**: Joining the flow stream and the speed stream. The join is done on the key: measurement ID, internal ID and timestamp rounded down to second-level. The internal ID describes the lane of the road. After the join, we know how many cars passed and how fast they drove for each lane of the road and time period.
-   4. **Tumbling window**: Aggregating the speed and the flow over all the lanes belonging to the same measurement ID. So here the data is grouped by measurement ID and timestamp (rounded down to second-level). We compute the average speed accumulated flow over all the lanes.
+   4. **Tumbling window**: Aggregating the speed and the flow over all the lanes belonging to the same measurement ID. So here the data is grouped by measurement ID and timestamp (rounded down to second-level). We compute the average speed accumulated flow over all the lanes. The tumbling window is computed using a reduce function and therefore, is incremental.
    5. **Sliding window**: For the sliding window stage, we compute the relative change in flow and speed over two lookback period: a short one and a long one. The length of the lookback periods is defined in the configuration file. The relative change is calculated by computing:
 
                              speed(t) - speed(t-1) / speed(t-1)
@@ -30,7 +30,18 @@ Most of these pipelines are deducted from a base pipeline which we will explain 
    6. **Output**: Publishing output back to Kafka.
 
 
-The pipeline allows the execution of only a part of it. You can make the pipeline as complex as you want. The more stages you add, the more complex the pipeline becomes. This setting is set by the environment variable LAST_STAGE, as is explained in the documentation of each of the components. The last stage index is given next to the arrow of the output to Kafka.
+The pipeline allows the execution of only a part of it. You can make the pipeline as complex as you want. The more stages you add, the more complex the pipeline becomes. This setting is set by the environment variable LAST_STAGE, as is explained in the documentation of each of the components. The last stage index is given next to the arrow of the output to Kafka. The following table gives an overview of the executed pipeline for each last_stage value:
+
+| LAST_STAGE | Pipeline           | |
+| ---------- |:-------------:| |
+| 0          | ingest-publish | Stateless|
+| 1          | ingest-parse-publish      | Stateless|
+| 2          | ingest-parse-join-publish      | Stateful|
+| 3          | ingest-parse-join-tumbling window-publish | Stateful|
+| 4          | ingest-parse-join-tumbling window-sliding window-publish      | Stateful|
+| 5          | ingest-parse-incremental window      | Stateful|
+| 6          | ingest-parse-non incremental window      | Stateful|
+
 
 ## Stateless pipelines
 
@@ -41,11 +52,18 @@ This pipeline executes the base pipeline until stage 0. It reads data and direct
 
 <img src="images/ingest_pipeline.png" alt="architecture" width="210"/>
 
+Characteristics:
+- Stateless
+- No operations (only adding a timestamp)
 
 ### ETL: ingest, parse and publish
 This pipeline executes the base pipeline until stage 1 and mimics a simple ETL pipeline.
 
 <img src="images/parsing_pipeline.png" alt="architecture" width="270"/>
+
+Characteristics:
+- Stateless
+- Simple transformations: parsing JSON
 
 ## Simple stateful pipelines
 
@@ -59,6 +77,11 @@ This pipeline executes the base pipeline until stage 2.
 
 To test different join implementations, we included a pipeline which two streams and joins them together. For Flink, an interval join and tumbling window join have been included to research the differences in performance that they give. For Spark Streaming, only a tumbling window join can be done. For Structured Streaming and Kafka Streams we do interval joins.
 
+Characteristics:
+- Stateful
+- Short window
+- Quickly changing key space
+
 ### Tumbling and sliding window pipeline
 The implementation of sliding and tumbling windows rely on the same code. Based on the configuration of the window duration and slide duration, the code will either execute a tumbling or sliding window.
 
@@ -71,7 +94,30 @@ When the window duration is a multiple of the slide duration:
 
 <img src="images/sliding_window_pipeline.png" alt="architecture" width="350"/>
 
+We implemented two versions: incremental and non-incremental.
 
+#### Incremental with reduce
+This version computes the window results incrementally as data comes in using a reduce function. Therefore, it doesn't require much state to be kept.  
+
+Characteristics:
+- Stateful
+- Longer windows
+- Unchanging key space (measurement IDs)
+- Only keeps one value per key so small state
+- Infrequent output (once per slide interval, i.e. one minute by default)
+- Not much shuffling since only one stateful operation
+
+#### Non-incremental tumbling and sliding window pipeline
+The second implementation keeps all the events of the window in state and computes the window result at the end of the window.
+
+Characteristics:
+- Stateful
+- Longer windows
+- Unchanging key space (measurement IDs)
+- Few keys and many values per key
+- Large base state because all events are kept in state
+- Infrequent output (once per slide interval, i.e. one minute by default)
+- Not much shuffling since only one stateful operation
 
 ## Complex stateful pipelines
 
@@ -83,6 +129,13 @@ This pipeline executes the base pipeline until stage 3.
 
 <img src="images/complex_tumbling_window_pipeline.png" alt="architecture" width="400"/>
 
+Characteristics:
+- Stateful
+- 2x shuffling between stages
+- Quickly changing key space
+- Short windows
+- Not much state but quickly renewing
+- Frequent output (every second)
 
 ### Join, tumbling window and sliding window aggregation
 
@@ -90,6 +143,14 @@ This pipeline executes the base pipeline until stage 4.
 
 <img src="images/complex_sliding_window_pipeline.png" alt="architecture" width="470"/>
 
+
+Characteristics:
+- Stateful
+- 3x shuffling between stages
+- Quickly changing key space
+- Short windows
+- Not much state but quickly renewing
+- Frequent output (every second)
 
 # Where to go next?
 - [[Architecture]]
