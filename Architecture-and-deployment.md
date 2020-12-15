@@ -8,7 +8,19 @@ We deployed the code of this benchmark on AWS in a setup that looks as follows:
 
 The containers can run on any environment which allows Docker containers to be deployed. We used DC/OS.
 
+The AWS services we use are:
+- CloudFormation
+- EC2
+- EBS
+- S3
+- ECR
+- CloudWatch
+
+
+
+
 <!--- In order to run on another platform (e.g Kubernetes) substantial changes will need to be made to the deployment scripts. --->
+
 
 **COMING SOON**: Deployment scripts for AWS
 

@@ -44,8 +44,8 @@ The pipeline allows the execution of only a part of it. You can make the pipelin
 | 100          | ingest-parse-incremental tumbling/sliding window      | Stateful|
 | 101          | ingest-parse-non incremental tumbling/sliding window      | Stateful|
 
-The single-digit indices stand for pipelines that are composed of the base pipeline.
-The other indices stand for pipelines that focus on one stateful operation.
+The single-digit indices stand for pipelines that are a subset of the base pipeline.
+The other indices stand for pipelines that focus on one particular stateful operation.
 
 ## Stateless pipelines
 
@@ -86,7 +86,7 @@ Characteristics:
 - Short window
 - Quickly changing key space
 
-### Tumbling and sliding window pipeline
+### Tumbling or sliding window pipeline
 The implementation of sliding and tumbling windows rely on the same code. Based on the configuration of the window duration and slide duration, the code will either execute a tumbling or sliding window.
 
 When the slide and window duration are equal:
