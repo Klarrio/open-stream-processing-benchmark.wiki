@@ -6,7 +6,7 @@ Latency is the time it takes to process an event. It is the time the event spend
 The throughput is the amount of messages that are processed by the framework in an interval of one second. In this benchmark, we compute the amount of output messages that were published to Kafka by the framework.
 
 # CPU Utilization
-We use cAdvisor for scraping CPU metrics of the containers. First of all, we scrape the total CPU usage. Additionally, we look at the part of this that was spent in user space or system space. To get an idea of the wait times, we compute CPU IO wait by subtracting the user and system usage from the total usage. Finally, we also keep track of the system load average via JMX. The load average expresses a count of the number of processes that are using or waiting for a CPU or are blocked, as further explained in https://estl.tech/cpu-usage-vs-load-ecca22287b21. If the load average is higher than the processor count, not all processes can be run directly because of a scarcity of CPU cores.
+We use cAdvisor for scraping CPU metrics of the containers. First of all, we scrape the total CPU usage. Additionally, we look at the part of this that was spent in user space or system space. To get an idea of the wait times, we compute CPU IO wait by subtracting the user and system usage from the total usage. Finally, we also keep track of the system load average via JMX. The load average expresses a count of the number of processes that are using or waiting for a CPU or are blocked, as further explained in [this article](https://estl.tech/cpu-usage-vs-load-ecca22287b21). If the load average is higher than the processor count, not all processes can be run directly because of a scarcity of CPU cores.
 
 # Memory
 
@@ -16,11 +16,11 @@ We use cAdvisor, JMX and a JMX exporter to scrape memory metrics of the running 
 - Heap: This is the most important metric to look at. Frameworks use this to store data that is being processed and state (Spark, Structured Streaming and Flink with filesystem backend).
 - Non heap
 - RSS: the amount of memory that was allocated to the process.
-- Swap: This should never be used since it will only be used if data doesn't fit in memory anymore and is swapped to disk, as explained by https://scoutapm.com/blog/understanding-page-faults-and-memory-swap-in-outs-when-should-you-worry.
-- Cache: used by all frameworks to persist data in memory. This is also used by RocksDB when this is used as the state backend. RocksDB uses cache for its page cache to avoid having to read values from the filesystem (http://cidrdb.org/cidr2017/papers/p82-dong-cidr17.pdf).
+- Swap: This should never be used since it will only be used if data doesn't fit in memory anymore and is swapped to disk, as explained by [this article](https://scoutapm.com/blog/understanding-page-faults-and-memory-swap-in-outs-when-should-you-worry).
+- Cache: used by all frameworks to persist data in memory. This is also used by RocksDB when this is used as the state backend. RocksDB uses cache for its page cache to avoid having to read values from the filesystem, as explained in [this article](http://cidrdb.org/cidr2017/papers/p82-dong-cidr17.pdf).
 - Mapped files
 - Memory pools: G1 Eden, G1 Survivor and G1 Old Generation space. These are the different generations of the heap memory as used by G1GC.
-- Page faults and major page faults
+- [Page faults and major page faults](https://scoutapm.com/blog/understanding-page-faults-and-memory-swap-in-outs-when-should-you-worry)
 
 
 <!--
