@@ -12,7 +12,7 @@ Each of these pipelines has different complexities and characteristics. There ar
 
 It is important to include these different pipelines since they stress different aspects of the system: CPU, memory, network, IO, shuffling, state management, ...
 
-Most of these pipelines are deducted from a base pipeline which we will explain here to make the following sections more concise. The base pipeline looks as follows:
+Most of these pipelines are deduced from a base pipeline which we will explain here to make the following sections more concise. The base pipeline looks as follows:
 
 <img src="images/complex_pipeline.png" alt="processing flow" width="450"/>
 
@@ -30,26 +30,26 @@ Most of these pipelines are deducted from a base pipeline which we will explain 
    6. **Output**: Publishing output back to Kafka.
 
 
-The pipeline allows the execution of only a part of it. You can make the pipeline as complex as you want. The more stages you add, the more complex the pipeline becomes. This setting is set by the environment variable LAST_STAGE, as is explained in the documentation of each of the components. The last stage index is given next to the arrow of the output to Kafka. The following table gives an overview of the executed pipeline for each last_stage value:
+The pipeline allows the execution of only a part of it. You can make the pipeline as complex as you want. The more stages you add, the more complex the pipeline becomes. This setting is set by the environment variable LAST_STAGE, as is explained in the documentation of each of the components. The last stage index is given next to the arrow of the output to Kafka. The following table gives an overview of the executed pipeline for each LAST_STAGE value:
 
 | LAST_STAGE | Pipeline           | |
 | ---------- |-------------| ---|
-| 0          | ingest-publish | Stateless|
-| 1          | ingest-parse-publish      | Stateless|
-| 2          | ingest-parse-join-publish      | Stateful|
-| 3          | ingest-parse-join-tumbling window-publish | Stateful|
-| 4          | ingest-parse-join-tumbling window-sliding window-publish      | Stateful|
-| 5          | ingest-parse-join-low level tumbling window-publish | Stateful|
-| 6          | ingest-parse-join-low level tumbling window-low levelsliding window-publish      | Stateful|
-| 100          | ingest-parse-incremental tumbling/sliding window      | Stateful|
-| 101          | ingest-parse-non incremental tumbling/sliding window      | Stateful|
+| 0          | ingest - publish | Stateless|
+| 1          | ingest - parse - publish      | Stateless|
+| 2          | ingest - parse - join - publish      | Stateful|
+| 3          | ingest - parse - join - tumbling window - publish | Stateful|
+| 4          | ingest - parse - join - tumbling window - sliding window-publish      | Stateful|
+| 5          | ingest - parse - join - low level tumbling window - publish | Stateful|
+| 6          | ingest - parse - join - low level tumbling window - low levesliding window-publish      | Stateful|
+| 100          | ingest - parse - incremental tumbling/sliding window      | Stateful|
+| 101          | ingest - parse - non incremental tumbling/sliding window      | Stateful|
 
 The single-digit indices stand for pipelines that are a subset of the base pipeline.
 The other indices stand for pipelines that focus on one particular stateful operation.
 
 ## Stateless pipelines
 
-Stateless pipelines do simple transformations for which no other events are required. With this benchmarking suite two stateless pipelines are included.
+Stateless pipelines do simple transformations for which no other events are required. Within this benchmarking suite, two stateless pipelines are included.
 
 ### Ingest
 This pipeline executes the base pipeline until stage 0. It reads data and directly writes this data back to Kafka without doing any transformations on it. It is basically an empty pipeline which can be used to check network and framework overhead.
@@ -79,7 +79,7 @@ This pipeline executes the base pipeline until stage 2.
 
 <img src="images/join_pipeline.png" alt="architecture" width="320"/>
 
-To test different join implementations, we included a pipeline which two streams and joins them together. For Flink, an interval join and tumbling window join have been included to research the differences in performance that they give. For Spark Streaming, only a tumbling window join can be done. For Structured Streaming and Kafka Streams we do interval joins.
+To test different join implementations, we included a pipeline which ingests two streams and joins them together. For Flink, an interval join and tumbling window join have been included to research the differences in performance that they give. For Spark Streaming, only a tumbling window join can be done. For Structured Streaming and Kafka Streams we do interval joins.
 
 Characteristics:
 - Stateful
@@ -87,7 +87,7 @@ Characteristics:
 - Quickly changing key space
 
 ### Tumbling or sliding window pipeline
-The implementation of sliding and tumbling windows rely on the same code. Based on the configuration of the window duration and slide duration, the code will either execute a tumbling or sliding window.
+The implementation of sliding and tumbling windows relies on the same code base. The settings for window duration and slide duration determine whether a tumbling or sliding window will be executed.
 
 When the slide and window duration are equal:
 

@@ -1,6 +1,6 @@
 # Latency
 
-Latency is the time it takes to process an event. It is the time the event spends in the framework. We measure latency by subtracting the Kafka timestamps of the input and output event.
+Latency is the time it takes to process an event. It is the time the event spends within the framework. We measure latency by subtracting the Kafka timestamps of the input and output event.
 
 # Throughput
 The throughput is the amount of messages that are processed by the framework in an interval of one second. In this benchmark, we compute the amount of output messages that were published to Kafka by the framework.

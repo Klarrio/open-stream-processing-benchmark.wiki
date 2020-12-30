@@ -16,7 +16,7 @@ Some uses of this code base can be for benchmarking:
 - differences in bottlenecks between frameworks as pipelines become more complex
 - latency of different pipelines and implementations
 - throughput
-- resilience against data burst
+- resilience against data bursts
 - scalability and resource efficiency
 - fault tolerance under different settings and configurations
 - speed of recovery
