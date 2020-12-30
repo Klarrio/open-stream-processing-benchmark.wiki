@@ -30,7 +30,6 @@ Either one or two streams based on the stage that is executed.
     FLOWTOPIC=ndwflow; # name of flow topic
     SPEEDTOPIC=ndwspeed; # name of speed topic
     RUNS_LOCAL=true; # whether to run in local mode
-    NUM_PARTITIONS=20 # number of partitions on the input topics
 
 
 # Modes
