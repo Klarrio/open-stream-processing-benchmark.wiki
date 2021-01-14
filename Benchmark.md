@@ -40,7 +40,7 @@ The pipeline allows the execution of only a part of it. You can make the pipelin
 | 3          | ingest - parse - join - tumbling window - publish | Stateful|
 | 4          | ingest - parse - join - tumbling window - sliding window-publish      | Stateful|
 | 5          | ingest - parse - join - low level tumbling window - publish | Stateful|
-| 6          | ingest - parse - join - low level tumbling window - low levesliding window-publish      | Stateful|
+| 6          | ingest - parse - join - low level tumbling window - low level sliding window-publish      | Stateful|
 | 100          | ingest - parse - incremental tumbling/sliding window      | Stateful|
 | 101          | ingest - parse - non incremental tumbling/sliding window      | Stateful|
 
