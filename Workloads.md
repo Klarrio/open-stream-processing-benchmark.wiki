@@ -1,7 +1,7 @@
 This benchmark allows studying different performance aspects of distributed stream processing systems. For each of these we developed separate workloads, which we describe here.
 
 
-# Runbook for workload for latency measurement
+## Runbook for workload for latency measurement
 
     For each of the frameworks [Spark Streaming, Flink, Kafka Streams and Structured Streaming]
 
@@ -20,7 +20,7 @@ This benchmark allows studying different performance aspects of distributed stre
 
 
 
-# Runbook for workload for sustainable throughput measurement
+## Runbook for workload for sustainable throughput measurement
 
     For each of the frameworks [Spark Streaming (3 seconds and 5 seconds micro-batch intervals), Flink, Kafka Streams and Structured Streaming]:
 
@@ -41,7 +41,7 @@ This benchmark allows studying different performance aspects of distributed stre
 
 
 
-# Runbook for workload for burst at startup
+## Runbook for workload for burst at startup
 
     For each of the frameworks [Spark Streaming (3 seconds and 5 seconds micro-batch intervals), Flink, Kafka Streams and Structured Streaming]:
 
@@ -58,7 +58,7 @@ This benchmark allows studying different performance aspects of distributed stre
     Start a job to consume the output and metrics from Kafka and write it to S3.
     Start a job to evaluate the output, JMX metrics and cadvisor metrics.
 
-# Runbook for workload with periodic bursts
+## Runbook for workload with periodic bursts
 
     For each of the frameworks [Spark Streaming, Flink, Kafka Streams and Structured Streaming]
 
