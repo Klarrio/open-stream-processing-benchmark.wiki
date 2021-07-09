@@ -1,3 +1,5 @@
+**Mainly copied from metrics exporter README on 9/7/21**
+
 # Description
 This component scrapes the JMX endpoints of the workers of each of the frameworks and publishes these onto a Kafka topic. By default, it scrapes every second. The data that is published onto Kafka is later read by the output consumer component which publishes it onto S3. It also scrapes some cAdvisor metrics.
 

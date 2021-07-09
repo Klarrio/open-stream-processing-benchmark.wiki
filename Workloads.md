@@ -12,14 +12,14 @@ These steps are similar to what is executed in the deployment scripts for these 
 
     		- Start cluster of the framework, if it requires one and wait a few minutes to complete startup.
     		- Create a new Kafka output topic for the results to be published on and a topic for the JMX metrics to be published on.
-    		- Start up the JMX exporter.
+    		- Start up the metrics exporter.
     		- Start up the processing job.
     		- Start the data stream generator.
     		- Wait for 40 minutes: 30 minutes to process the data and 10 minutes to catch up with possible lags.
-    		- Stop the data stream generator, JMX exporter and streaming job.
+    		- Stop the data stream generator, metrics exporter and streaming job.
 
-    Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
-    Start a job to evaluate the output, JMX metrics and cadvisor metrics (evaluator).
+      Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
+      Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
 The deployment script for this workload can be found here:
 - Flink
@@ -37,14 +37,14 @@ The deployment script for this workload can be found here:
 
     			- Start cluster of the framework, if it requires one and wait a few minutes to complete startup.
     			- Create a new Kafka output topic for the results to be published on and a topic for the JMX metrics to be published on.
-    			- Start up the JMX exporter.
+    			- Start up the metrics exporter.
     			- Start up the processing job.
     			- Start the input stream producer.
     			- Wait for 40 minutes: 30 minutes to process the data and 10 minutes to catch up with possible lags.  
-    			- Stop the input stream producer, JMX exporter and streaming job.
+    			- Stop the input stream producer, metrics exporter and streaming job.
 
-    Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
-    Start a job to evaluate the output, JMX metrics and cadvisor metrics (evaluator).
+      Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
+      Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
 
 The deployment script for this workload can be found here:
@@ -62,13 +62,13 @@ The deployment script for this workload can be found here:
     		- Start cluster of the framework, if it requires one and wait a few minutes to complete startup.
     		- Create a new Kafka output topic for the results to be published on and a topic for the JMX metrics to be published on.
     		- Start the input stream producer and let it publish for 5 minutes.
-    		- Start up the JMX exporter.
+    		- Start up the metrics exporter.
     		- Start up the processing job
     		- Wait for 10 minutes. The processing job will catch up with the five minute delay and then continues processing the newly incoming data.
-    		- Stop the input stream producer, JMX exporter and streaming job.
+    		- Stop the input stream producer, metrics exporter and streaming job.
 
-    Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
-    Start a job to evaluate the output, JMX metrics and cadvisor metrics (evaluator).
+      Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
+      Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
 The deployment script for this workload can be found here:
 - Flink
@@ -84,17 +84,45 @@ The deployment script for this workload can be found here:
 
     		- Start cluster of the framework, if it requires one and wait a few minutes to complete startup.
     		- Create a new Kafka output topic for the results to be published on and a topic for the JMX metrics to be published on.
-    		- Start up the JMX exporter.
+    		- Start up the metrics exporter.
     		- Start up the processing job.
     		- Start the input stream producer with periodic bursts.
     		- Wait for 40 minutes: 30 minutes to process the data and 10 minutes to catch up with possible lags.
-    		- Stop the input stream producer, JMX exporter and streaming job.
+    		- Stop the input stream producer, metrics exporter and streaming job.
 
-    Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
-    Start a job to evaluate the output, JMX metrics and cadvisor metrics (evaluator).
+      Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
+      Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
 The deployment script for this workload can be found here:
 - Flink
 - Kafka Streams
 - Spark Streaming
 - Structured Streaming
+
+
+## Runbook for scalability workload
+
+    For each of the frameworks [Spark Streaming, Flink, Kafka Streams and Structured Streaming]
+
+      For a list of different throughput levels and cluster sizes:
+
+       - Start cluster of the framework, if it requires one and wait a few minutes to complete startup.
+       - Create a new Kafka output topic for the results to be published on and a topic for the JMX metrics to be published on.
+       - Start up the metrics exporter.
+       - Start up the processing job.
+       - Start the input stream producer.
+       - Wait for 40 minutes: 30 minutes to process the data and 10 minutes to catch up with possible lags.  
+       - Stop the input stream producer, metrics exporter and streaming job.
+
+      Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
+      Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
+
+## Runbook for master failure workload
+
+
+
+## Runbook for worker failure workload
+
+
+
+## Runbook for job failure workload

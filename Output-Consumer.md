@@ -1,3 +1,7 @@
+
+**Copied from output consumer README on 9/7/21**
+
+
 # Description
 This component of OSPBench consumes the output of the benchmark run.
 It has two modes. Either it writes the output to S3 (see [SingleBatchWriter](./src/main/scala/output/consumer/SingleBatchWriter.scala)). Or it writes output to the logs and to a Graphite database for visualization in Grafana (see [LocalModeWriter](./src/main/scala/output/consumer/LocalModeWriter.scala).
