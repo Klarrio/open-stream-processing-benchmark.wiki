@@ -1,5 +1,8 @@
 This benchmark allows studying different performance aspects of distributed stream processing systems. For each of these we developed separate workloads, which we describe here.
 
+# Runbooks
+In the following, we give a step-by-step runbook for each of the workloads to clarify.
+These steps are similar to what is executed in the deployment scripts for these workloads.
 
 ## Runbook for workload for latency measurement
 
@@ -38,7 +41,6 @@ This benchmark allows studying different performance aspects of distributed stre
 
     Start a job to consume the output and metrics from Kafka and write it to S3.
     Start a job to evaluate the output, JMX metrics and cadvisor metrics.
-
 
 
 ## Runbook for workload for burst at startup
