@@ -36,11 +36,11 @@ Quick navigation:
 * [[Deployment on AWS with DC/OS | Architecture and deployment#Deployment on AWS with DC/OS]]
 * [[Metrics]]
 * [[Frameworks]]
-* [[Results]]
 * [[Data Stream Generator]]
 * [[Metrics Exporter]]
 * [[Output Consumer]]
 * [[Evaluation Suite]]
+* [[Results and analysis]]
 * [[References, Publications and Talks]]
 
 # Questions or need help?
