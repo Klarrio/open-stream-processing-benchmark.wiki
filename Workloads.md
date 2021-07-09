@@ -99,7 +99,6 @@ The deployment script for this workload can be found here:
 - Spark Streaming
 - Structured Streaming
 
-
 ## Runbook for scalability workload
 
     For each of the frameworks [Spark Streaming, Flink, Kafka Streams and Structured Streaming]
@@ -116,6 +115,13 @@ The deployment script for this workload can be found here:
 
       Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
       Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
+
+
+The deployment script for this workload can be found here:
+- Flink
+- Kafka Streams
+- Spark Streaming
+- Structured Streaming
 
 ## Runbook for master failure workload
 
@@ -136,6 +142,11 @@ The deployment script for this workload can be found here:
       Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
       Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
+The deployment script for this workload can be found here:
+- Flink
+- Kafka Streams
+- Spark Streaming
+- Structured Streaming
 
 ## Runbook for worker failure workload
 
@@ -156,6 +167,11 @@ The deployment script for this workload can be found here:
       Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
       Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
+The deployment script for this workload can be found here:
+- Flink
+- Kafka Streams
+- Spark Streaming
+- Structured Streaming
 
 ## Runbook for job failure workload
 
@@ -169,3 +185,9 @@ The deployment script for this workload can be found here:
        - Stop the input stream producer, metrics exporter and streaming job.
        Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
        Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
+
+The deployment script for this workload can be found here:
+- Flink
+- Kafka Streams
+- Spark Streaming
+- Structured Streaming
