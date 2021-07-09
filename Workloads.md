@@ -104,7 +104,7 @@ The deployment script for this workload can be found here:
 
     For each of the frameworks [Spark Streaming, Flink, Kafka Streams and Structured Streaming]
 
-      For a list of different throughput levels and cluster sizes:
+      For a list of different pipelines, throughput levels, and cluster sizes:
 
        - Start cluster of the framework, if it requires one and wait a few minutes to complete startup.
        - Create a new Kafka output topic for the results to be published on and a topic for the JMX metrics to be published on.
@@ -141,7 +141,7 @@ The deployment script for this workload can be found here:
 
     For each of the frameworks [Spark Streaming, Flink, Kafka Streams and Structured Streaming]
 
-      For a list of different throughput levels and cluster sizes:
+      For a list of different processing semantics:
 
        - Start cluster of the framework, if it requires one and wait a few minutes to complete startup.
        - Create a new Kafka output topic for the results to be published on and a topic for the JMX metrics to be published on.
@@ -160,9 +160,6 @@ The deployment script for this workload can be found here:
 ## Runbook for job failure workload
 
     For each of the frameworks [Spark Streaming, Flink, Kafka Streams and Structured Streaming]
-
-      For a list of different throughput levels and cluster sizes:
-
        - Start cluster of the framework, if it requires one and wait a few minutes to complete startup.
        - Create a new Kafka output topic for the results to be published on and a topic for the JMX metrics to be published on.
        - Start up the metrics exporter.
@@ -170,6 +167,5 @@ The deployment script for this workload can be found here:
        - Start the input stream producer.
        - Wait for 15 minutes: the faulty event is send in the middle of execution.
        - Stop the input stream producer, metrics exporter and streaming job.
-
-      Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
-      Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
+       Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
+       Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).

@@ -30,7 +30,7 @@ Quick navigation:
 * [[Benchmark]]
   - [[Data | Benchmark#Data ]]
   - [[Processing Pipelines | Benchmark#Processing Pipelines ]]
-  - [[Workloads]]
+* [[Workloads]]
 * [[Architecture | Architecture and deployment#Architecture]]
 * [[Local deployment | Architecture and deployment#Local deployment for development]]
 * [[Deployment on AWS with DC/OS | Architecture and deployment#Deployment on AWS with DC/OS]]
