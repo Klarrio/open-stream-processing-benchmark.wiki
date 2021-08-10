@@ -1,5 +1,7 @@
 **Copied from evaluator/README.md on 9/7/21**
 
+The code can be found [here](https://github.com/Klarrio/open-stream-processing-benchmark/tree/master/evaluator).
+
 This component of OSPBench consumes the output that was written to S3 by the output consumer.
 It then computes aggregations and metrics on this data.
 This component generates reports on the metrics of the benchmark run and preprocesses data for visualization by Jupyter notebooks.

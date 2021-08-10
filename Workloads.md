@@ -22,40 +22,15 @@ These steps are similar to what is executed in the deployment scripts for these 
       Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
 The deployment script for this workload can be found here:
-- Flink
-- Kafka Streams
-- Spark Streaming
-- Structured Streaming
+- [Flink](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/flink/flink-latency-constant-rate.sh)
+- [Kafka Streams](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/kafka-streams/kafka-streams-latency-constant-rate.sh)
+- [Spark Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/spark/spark-latency-constant-rate.sh)
+- [Structured Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/structured-streaming/structured-streaming-latency-constant-rate.sh)
 
 
-
-## Runbook for workload for sustainable throughput measurement
-
-    For each of the frameworks [Spark Streaming (3 seconds and 5 seconds micro-batch intervals), Flink, Kafka Streams and Structured Streaming]:
-
-    	For each of the base pipeline complexities [ingest, parse, join, tumbling window, sliding window]:
-
-    		 For a list of different throughput levels:
-
-    			- Start cluster of the framework, if it requires one and wait a few minutes to complete startup.
-    			- Create a new Kafka output topic for the results to be published on and a topic for the JMX metrics to be published on.
-    			- Start up the metrics exporter.
-    			- Start up the processing job.
-    			- Start the input stream producer.
-    			- Wait for 40 minutes: 30 minutes to process the data and 10 minutes to catch up with possible lags.  
-    			- Stop the input stream producer, metrics exporter and streaming job.
-
-      Start a job to consume the output and metrics from Kafka and write it to S3 (output-consumer).
-      Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
-
-
-The deployment script for this workload can be found here:
-- Flink
-- Kafka Streams
-- Spark Streaming
-- Structured Streaming
 
 ## Runbook for workload for burst at startup
+>>>>>>> additions
 
     For each of the frameworks [Spark Streaming (3 seconds and 5 seconds micro-batch intervals), Flink, Kafka Streams and Structured Streaming]:
 
@@ -73,10 +48,10 @@ The deployment script for this workload can be found here:
       Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
 The deployment script for this workload can be found here:
-- Flink
-- Kafka Streams
-- Spark Streaming
-- Structured Streaming
+- [Flink](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/flink/flink-single-burst.sh)
+- [Kafka Streams](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/kafka-streams/kafka-streams-single-burst.sh)
+- [Spark Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/spark/spark-single-burst.sh)
+- [Structured Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/structured-streaming/structured-streaming-single-burst.sh)
 
 ## Runbook for workload with periodic bursts
 
@@ -96,12 +71,12 @@ The deployment script for this workload can be found here:
       Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
 The deployment script for this workload can be found here:
-- Flink
-- Kafka Streams
-- Spark Streaming
-- Structured Streaming
+- [Flink](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/flink/flink-periodic-burst.sh)
+- [Kafka Streams](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/kafka-streams/kafka-streams-periodic-burst.sh)
+- [Spark Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/spark/spark-periodic-burst.sh)
+- [Structured Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/structured-streaming/structured-streaming-periodic-burst.sh)
 
-## Runbook for scalability workload
+## Runbook for sustainable throughput measurement and scalability workload
 
     For each of the frameworks [Spark Streaming, Flink, Kafka Streams and Structured Streaming]
 
@@ -120,10 +95,10 @@ The deployment script for this workload can be found here:
 
 
 The deployment script for this workload can be found here:
-- Flink
-- Kafka Streams
-- Spark Streaming
-- Structured Streaming
+- [Flink](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/flink/flink-scalability.sh)
+- [Kafka Streams](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/kafka-streams/kafka-streams-scalability.sh)
+- [Spark Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/spark/spark-scalability.sh)
+- [Structured Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/structured-streaming/structured-streaming-scalability.sh)
 
 ## Runbook for master failure workload
 
@@ -145,10 +120,9 @@ The deployment script for this workload can be found here:
       Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
 The deployment script for this workload can be found here:
-- Flink
-- Kafka Streams
-- Spark Streaming
-- Structured Streaming
+- [Flink](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/flink/flink-master-failure.sh)
+- Spark Streaming: [master failure](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/spark/spark-master-failure.sh) and [driver failure](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/spark/spark-driver-failure.sh)
+- Structured Streaming: [master failure](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/structured-streaming/structured-streaming-master-failure.sh) and [driver failure](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/structured-streaming/structured-streaming-driver-failure.sh)
 
 ## Runbook for worker failure workload
 
@@ -170,10 +144,10 @@ The deployment script for this workload can be found here:
       Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
 The deployment script for this workload can be found here:
-- Flink
-- Kafka Streams
-- Spark Streaming
-- Structured Streaming
+- [Flink](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/flink/flink-worker-failure.sh)
+- [Kafka Streams](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/kafka-streams/kafka-streams-worker-failure.sh)
+- [Spark Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/spark/spark-worker-failure.sh)
+- [Structured Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/structured-streaming/structured-streaming-worker-failure.sh)
 
 ## Runbook for job failure workload
 
@@ -189,7 +163,7 @@ The deployment script for this workload can be found here:
        Start a job to evaluate the output, JMX metrics and cAdvisor metrics (evaluator).
 
 The deployment script for this workload can be found here:
-- Flink
-- Kafka Streams
-- Spark Streaming
-- Structured Streaming
+- [Flink](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/flink/flink-job-failure.sh)
+- [Kafka Streams](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/kafka-streams/kafka-streams-job-failure.sh)
+- [Spark Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/spark/spark-job-failure.sh)
+- [Structured Streaming](https://github.com/Klarrio/open-stream-processing-benchmark/blob/master/deployment/automation_scripts/structured-streaming/structured-streaming-job-failure.sh)

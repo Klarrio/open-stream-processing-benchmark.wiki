@@ -1,5 +1,7 @@
 # What?
 
+The code can be found [here](https://github.com/Klarrio/open-stream-processing-benchmark/tree/master/data-stream-generator). 
+
 This component generates a data stream that is published to Kafka. The processing job can then ingest this data for further processing.
 
 The original data contains a measurement per minute. In this benchmark we speed the sending of data up and send the data of one minute each second. We replace the timestamp in the message by the current timestamp.

@@ -1,6 +1,7 @@
 
 **Copied from output consumer README on 9/7/21**
 
+The code can be found [here](https://github.com/Klarrio/open-stream-processing-benchmark/tree/master/output-consumer).
 
 # Description
 This component of OSPBench consumes the output of the benchmark run.

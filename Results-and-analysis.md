@@ -1,3 +1,5 @@
+The code can be found [here](https://github.com/Klarrio/open-stream-processing-benchmark/tree/master/result-analysis).
+
 # Results
 The publications which describe the results of OSPBench have been listed in the page on [[References, Publications and Talks]].
 
