@@ -47,15 +47,36 @@ We run the benchmark job with SBT. The benchmark job itself requires some enviro
     KAFKA_BOOTSTRAP_SERVERS=$(hostname -I | head -n1 | awk '{print $1\;}'):9092;
     ZOOKEEPER_SERVER=$(hostname -I | head -n1 | awk '{print $1\;}'):2181
 
+To run do:
+
+    sbt compile
+    sbt run
+
 ## Data stream generator
 We run the data stream generator with SBT to be able to start and stop it more easily. It can be packaged in a Docker container as well, if this is preferred.
 
 
+The following environment variables should be set:
 
+    S3_ACCESS_KEY=xxx # S3 access key of data input
+    S3_SECRET_KEY=xxx # S3 secret key of data input
+    KAFKA_BOOTSTRAP_SERVERS=$(hostname -I | head -n1 | awk '{print $1\;}'):9092  # list of Kafka brokers in the form of "host1:port1,host2:port2"
+    DATA_VOLUME=0 # inflation factor for the data
+    MODE=constant-rate # data characteristics of the input stream (explained further)
+    FLOWTOPIC=ndwflow # Kafka topic name for flow data
+    SPEEDTOPIC=ndwspeed # Kafka topic name for speed data
+    RUNS_LOCAL=true # whether we run locally or on a platform
+
+To run do:
+
+    sbt compile
+    sbt run
 
 # Deployment on AWS with DC/OS
-**Copied from deployment/README.md on 9/7/21**
+**Copied from deployment/README.md on 9/8/21**
 This article will run you through the steps to deploy a benchmark run.
+
+We use bash scripts for all automation. This may not be optimatl but it worked for us...
 
 ## Preparation
 A few things need to be arranged in order to be able to deploy the infrastructure.
@@ -64,19 +85,19 @@ A few things need to be arranged in order to be able to deploy the infrastructur
 You will need an AWS account and have an installation of the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html).
 
 ### S3
-First of all, you need to have access keys to store and retrieve data from S3. This will be used for inputs and outputs throughout the runs.
+First of all, you need to have access keys to store and retrieve data from S3. This will be used for all input and output data throughout the runs.
 You will need to have S3 keys that can access the bucket where you want to store your data.
-Afterwards, you need to fill in the files `deployment/automation_scripts/AWS_ACCESS_KEY`.template and `deployment/automation_scripts/AWS_SECRET_KEY.template`. After filling them in, you need to remove the `.template` extension and just keep them as two files named `AWS_ACCESS_KEY` and `AWS_SECRET_KEY`.
+Afterwards, you need to fill in the files `deployment/automation_scripts/AWS_ACCESS_KEY.template` and `deployment/automation_scripts/AWS_SECRET_KEY.template`. After filling them in, you need to remove the `.template` extension and just keep them as two files named `AWS_ACCESS_KEY` and `AWS_SECRET_KEY`.
 
 Also you need to create a bucket to put the benchmark jars which you will be running.
-Once you have done this you need to put the name of the bucket in a file named `automation_scripts/benchmark-jars-bucket`.
+Once you have done this you need to put the name of the bucket in a file named `automation_scripts/benchmark-jars-bucket`. Just the short bucket name, no URL or anything like that.
 
 Then put the URL to the bucket in the file named `automation_scripts/benchmark-jars-path`, e.g. `https://s3.eu-central-1.amazonaws.com/bucketname`.
 
 Put the path where the input data of the data stream generator is stored in `automation_scripts/benchmark-input-data-path` in the format `s3a://bucket/rest/of/path`.
 The data can also be found under `data-stream-generator/src/main/resources/data`. All the files in this folder need to be available at the path specified in `automation_scripts/benchmark-input-data-path`.
 
-Put the path where you want to save the metrics that are seved by the output consumer in `automation_scripts/benchmark-results-path` in the format `s3a://bucket/rest/of/path`.
+Put the path where you want to save the metrics that are saved by the output consumer in `automation_scripts/benchmark-metrics-path` in the format `s3a://bucket/rest/of/path`.
 
 Put the path where you want to save the results of the evaluation in `automation_scripts/benchmark-results-path` in the format `s3a://bucket/rest/of/path`.
 
@@ -110,18 +131,14 @@ To prevent having to use the --profile statement everywhere, set the profile as 
 
     export AWS_PROFILE=benchmark
 
-To check which profile is currently used:
-
-    aws configure lists
-
 [More info here.](https://docs.aws.amazon.com/cli/latest/userguide/cli-multiple-profiles.html)
 
 ## Spinning up the DC/OS cluster
-To spin up the DC/OS cluster, we use AWS CloudFormation.
+To spin up the DC/OS cluster, we use AWS CloudFormation. In this tutorial we will deploy it via the AWS Console UI.
 
 First of all, make sure you are in the region eu-west-1 (Ireland). Some of the provided scripts depend on this.
 
-Our CloudFormation templates are based on [templates provided by DC/OS](https://downloads.dcos.io/dcos/stable/aws.html/).
+Our CloudFormation templates are based on [templates provided by DC/OS](http://downloads.dcos.io/dcos/stable/aws.html/) for 1 master for EU central (Frankfurt).
 We changed some things such as the instance types, volumes, instance counts, etc.  
 The reworked templates can be found in the `deployment/automation_scripts` folder. There are two templates there:
 
@@ -138,12 +155,12 @@ In the template, you can change the number of instances by changing the count in
 
 In the `new_cloudformation_template_SPOT.json` template, you can change the spot price by searching the term SpotPrice in the template and adapting the price. The SpotPrice is set in two locations in the file.
 
-If you replace other things such as the instance type, always do a find replace on this project. Some specifics of instances are used throughout the code.
+If you replace other things such as the instance type, always do a find replace with the instance name on this project. Some specifics of instances are used throughout the code, e.g. we use the instance type to request CloudWatch metrics on the instances.
 
 Then go to CloudFormation in the AWS console and follow these steps:
 
-1. Click on launch stack for 1 master for EU central (Frankfurt).
-2. Choose "Upload a template file" and click next.
+1. Click on launch stack .
+2. Choose "Upload a template file", select the CloudFormation template and click next.
 3. Enter a name for the benchmark stack. We call it `streaming-benchmark`. Many scripts use this name so it is best to keep this.
 4. As KeyName, select the benchmark key pair that was made earlier and click next.
 5. We left the other settings to the defaults. Then click next and launch
@@ -191,21 +208,28 @@ https://docs.mesosphere.com/1.8/administration/access-node/tunnel/
 
 In short, you need [OpenVPN](https://openvpn.net/community-downloads/), the DC/OS CLI, a running DC/OS cluster and your SSH access key.
 
+      sudo apt-get install openvpn unzip
+
+You will also need [jq](https://stedolan.github.io/jq/download/).
+
 To login to the cluster with the DCOS CLI, do the following.
 
 1. Install the DC/OS CLI: [following these instructions](https://docs.d2iq.com/mesosphere/dcos/1.13/cli/install/#linux)
 
+        [ -d usr/local/bin ] || sudo mkdir -p /usr/local/bin
+        curl https://downloads.dcos.io/binaries/cli/linux/x86-64/dcos-1.11/dcos -o dcos
+        sudo mv dcos /usr/local/bin
+        chmod +x /usr/local/bin/dcos
         dcos package install tunnel-cli --cli
 
 2. Run the script:
 
-    cd automation_scripts
-    ./connect.sh
+        cd automation_scripts
+        ./connect.sh
 
 Then you run the following script:
 
-      cd automation_scripts
-      ./initiate-dcos-tunnel.sh
+        ./initiate-dcos-tunnel.sh
 
 This prompts an external terminal to continue the login process.
 
@@ -235,14 +259,14 @@ When this script has finished running after approx. 15 minutes, you should have 
 
 You can now login to the UIs via the following links. You will need to have an open DC/OS tunnel to see these UIs.
 
-- Marathon UI: : <DCOS-DNS-ADDRESS>/marathon
-- Zookeeper: <DCOS-DNS-ADDRESS>/exhibitor
-- HDFS UI: <host-ip-name-node>:9002 for the UI and <host-ip-name-node>:9001 for the RPC endpoint.
-- Kafka manager UI: <host-ip>:9000
-- InfluxDB UI: <host-ip>:8083 for the UI. You can find the API endpoint under <host-ip>:8086
-- cAdvisor UI: If you click in the DC/OS UI on nodes and then on one of the nodes that had cAdvisor on them, you can click further and see on which ip address and port they are running. If you go to this address you will find the cAdvisor of that node.
-- Spark cluster:
-- Flink cluster:
+    - Marathon UI: : <DCOS-DNS-ADDRESS>/marathon
+    - Zookeeper: <DCOS-DNS-ADDRESS>/exhibitor
+    - HDFS UI: <host-ip-name-node>:9002 for the UI and <host-ip-name-node>:9001 for the RPC endpoint.
+    - Kafka manager UI: <host-ip>:9000
+    - InfluxDB UI: <host-ip>:8083 for the UI. You can find the API endpoint under <host-ip>:8086
+    - cAdvisor UI: If you click in the DC/OS UI on nodes and then on one of the nodes that had cAdvisor on them, you can click further and see on which ip address and port they are running. If you go to this address you will find the cAdvisor of that node.
+    - Spark cluster
+    - Flink cluster
 
 
 ## Running the benchmark
@@ -258,17 +282,61 @@ It is possible that you first need to make the script executable before you can 
 
     chmod +x name_of_script.sh
 
+The scripts were used by me to automate deployment and are not very robust (I am not an automation engineer). If you have issues, feel free to contact me.
+You will need to run the scripts from their folder (cd all the way to the script and then run it). Running a script from another folder will probably not work. For example to run a script of Flink:
+
+    cd benchmark/automation_scripts/flink
+    ./run-any-flink-script-you-want.sh
+
 ### Flink
 
-    cd automation_scripts/flink
+All scripts for Flink can be found at:
+
+    cd benchmark/automation_scripts/flink
     ls
 
-If a Flink cluster is running, you can find the UI under <host-ip-job-manager>:8089.
+In order to run the scripts you need to have the Flink jar on S3. First build the jar as follows with SBT:
+
+    cd benchmark
+    sbt
+
+Within sbt, do:
+
+    project flink-benchmark
+    assembly
+
+Now you have a jar in `./benchmark/flink-benchmark/target/scala-2.12/flink-benchmark-assembly-3.0.jar`.
+The JAR will need to be uploaded to the path specified in the file `./automation_scripts/benchmark-jars-path`.
+You can do this by uploading the JAR with the AWS CLI:
+
+    aws s3 cp ./benchmark/flink-benchmark/target/scala-2.12/flink-benchmark-assembly-3.0.jar s3://path-where-benchmark-jars-are-stored
+
+When running one of the workload scripts, a Flink cluster will be started. If a Flink cluster is running, you can find the UI under <host-ip-job-manager>:8089.
 
 ### Spark
 
+All scripts for Spark Streaming can be found at:
+
     cd automation_scripts/spark
     ls
+
+Before you run a Spark Streaming job. The JAR will need to be uploaded to the path specified in the file `./automation_scripts/benchmark-jars-path`.
+First you will need to build the jar and remove some of the meta files:
+
+    cd benchmark
+    sbt
+
+Within sbt, do:
+
+    project spark-benchmark
+    assembly
+
+Now you have a jar in `./benchmark/spark-benchmark/target/scala-2.12/spark-benchmark-assembly-3.0.jar`.
+In order to run this jar we need to remove some metadata files and upload it to S3:
+
+    zip -d ./benchmark/spark-benchmark/target/scala-2.12/spark-benchmark-assembly-3.0.jar 'META-INF/*.SF' 'META-INF/*.RSA'
+    aws s3 cp  ./benchmark/spark-benchmark/target/scala-2.12/spark-benchmark-assembly-3.0.jar s3://path-where-benchmark-jars-are-stored --acl public-read
+
 
 If a Spark cluster is running you can find the Spark master UI under <host-ip-master>:7777.
 
@@ -279,13 +347,49 @@ The code of the Spark cluster itself has been included in `spark_cluster_3.0.0` 
 
 ### Kafka Streams
 
+All scripts for Kafka Streams can be found at:
+
     cd automation_scripts/kafka-streams
     ls
 
+
+Kafka Streams will run in a docker container that is avalable at [gisellevd/ospbench-kafka-benchmark](https://hub.docker.com/r/gisellevd/ospbench-kafka-benchmark). To rebuild the container after changes do:
+
+    cd benchmark
+    sbt
+
+Within sbt, do
+
+    docker:publishLocal
+    docker tag <local-image-name> <image-name-in-repository>
+    docker push <image-name-in-repository>
+
+You can push the image to your own Docker registry.
+
 ### Structured Streaming
+
+All scripts for Structured Streaming can be found at:
 
     cd automation_scripts/structured-streaming
     ls
+
+First you will need to build the jar and remove some of the meta files:
+
+    cd benchmark
+    sbt
+
+Within sbt, do:
+
+    project structured-streaming-benchmark
+    assembly
+
+Now you have a jar in `./benchmark/spark-benchmark/target/scala-2.12/spark-benchmark-assembly-3.0.jar`.
+Before you run a Structured Streaming job. The JAR will need to be uploaded to the path specified in the file `./automation_scripts/benchmark-jars-path`.
+First you will need to remove some of the meta files:
+
+    zip -d ./benchmark/structured-streaming-benchmark/target/scala-2.12/structured-streaming-benchmark-assembly-3.0.jar 'META-INF/*.SF' 'META-INF/*.RSA'
+    aws s3 cp  ./benchmark/structured-streaming-benchmark/target/scala-2.12/structured-streaming-benchmark-assembly-3.0.jar s3://path-where-benchmark-jars-are-stored --acl public-read
+
 
 If a Spark cluster is running you can find the Spark master UI under `<host-ip-master>:7777`.
 
@@ -293,7 +397,6 @@ When a job is running you can find that under `<host-ip-spark-submit>:4040`.
 
 The code of the Flink cluster itself has been included in `flink_cluster_1.11.1` and is based on what is provided by Ververica.
 There is a different folder per size of the taskmanagers because many configs in the `flink-conf.yaml` changed. These images are also available on DockerHub as such.
-
 
 # References
 

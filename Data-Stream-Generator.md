@@ -16,17 +16,23 @@ At a data volume 0:
 
 In the publishers we inflate these numbers ten times.
 
+      Throughput = 380*($DATA_VOLUME+1)
+
+If only one stream is published this should be divided by 2:
+
+      Throughput_single_stream = 190*($DATA_VOLUME+1)
+
 The data can be found in the resources folder of this project.
 
 # Settings
 
 Either one or two streams based on the stage that is executed.
 
-    S3_ACCESS_KEY=xxxx;
-    S3_SECRET_KEY=xxxx;
-    KAFKA_BOOTSTRAP_SERVERS=$(hostname -I | head -n1 | awk '{print $1\;}'):9092;
-    DATA_VOLUME=0;
-    MODE=constant-rate; # which mode to run in
+    S3_ACCESS_KEY=xxxx; # To read the input data from S3. You can also use the data in the local resources.
+    S3_SECRET_KEY=xxxx; # To read the input data from S3. You can also use the data in the local resources.
+    KAFKA_BOOTSTRAP_SERVERS=$(hostname -I | head -n1 | awk '{print $1\;}'):9092; # The Kafka brokers.
+    DATA_VOLUME=0; # With two streams: Throughput = 380*($DATA_VOLUME+1); With one stream: Throughput = 190\*($DATA_VOLUME+1)
+    MODE=constant-rate; # which mode to run in: constant-rate, periodic-burst, single-burst or faulty-event
     FLOWTOPIC=ndwflow; # name of flow topic
     SPEEDTOPIC=ndwspeed; # name of speed topic
     RUNS_LOCAL=true; # whether to run in local mode
