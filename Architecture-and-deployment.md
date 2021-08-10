@@ -76,6 +76,8 @@ To run do:
 **Copied from deployment/README.md on 9/8/21**
 This article will run you through the steps to deploy a benchmark run.
 
+*BE AWARE THAT USING AN AWS CLUSTER IS COSTLY! MONITOR YOUR COST FREQUENTLY!*
+
 We use bash scripts for all automation. This may not be optimatl but it worked for us...
 
 ## Preparation
@@ -313,6 +315,11 @@ You can do this by uploading the JAR with the AWS CLI:
 
 When running one of the workload scripts, a Flink cluster will be started. If a Flink cluster is running, you can find the UI under <host-ip-job-manager>:8089.
 
+The code of the Flink cluster itself has been included in `flink_cluster_1.11.1` and is based on what is provided by Ververica.
+There is a different folder per size of the taskmanagers because many configs in the `flink-conf.yaml` changed. These images are also available on DockerHub as such.
+
+More information on the different workloads can be found in the workload section of the wiki.
+
 ### Spark
 
 All scripts for Spark Streaming can be found at:
@@ -344,6 +351,7 @@ When a job is running you can find that under <host-ip-spark-submit>:4040.
 
 The code of the Spark cluster itself has been included in `spark_cluster_3.0.0` and is based on https://github.com/actionml/docker-spark.
 
+More information on the different workloads can be found in the workload section of the wiki.
 
 ### Kafka Streams
 
@@ -365,6 +373,8 @@ Within sbt, do
     docker push <image-name-in-repository>
 
 You can push the image to your own Docker registry.
+
+More information on the different workloads can be found in the workload section of the wiki.
 
 ### Structured Streaming
 
@@ -395,8 +405,9 @@ If a Spark cluster is running you can find the Spark master UI under `<host-ip-m
 
 When a job is running you can find that under `<host-ip-spark-submit>:4040`.
 
-The code of the Flink cluster itself has been included in `flink_cluster_1.11.1` and is based on what is provided by Ververica.
-There is a different folder per size of the taskmanagers because many configs in the `flink-conf.yaml` changed. These images are also available on DockerHub as such.
+The code of the Spark cluster itself has been included in `spark_cluster_3.0.0` and is based on https://github.com/actionml/docker-spark.
+
+More information on the different workloads can be found in the workload section of the wiki.
 
 # References
 
